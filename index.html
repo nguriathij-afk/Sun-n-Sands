@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <link rel="icon" href="media/sns%20logo.svg" type="image/svg+xml">
+  <title>Sun n' Sand Beach Resort &amp; UrbanPoint — Kikambala, Kilifi, Kenya</title>
+  <!-- CSP note: style-src allows inline styles because Pano2VR generates style attributes at runtime. -->
+  <style>
+    /* 1. Design tokens and global styles */
+    :root {
+      color-scheme: light;
+      --ink: #202b30;
+      --muted: #718087;
+      --line: #e6e8e5;
+      --paper: #f7f6f2;
+      --white: #fff;
+      --blue: #1da4d7;
+      --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-interactive: cubic-bezier(0.25, 0.1, 0.25, 1);
+      --duration-fast: 180ms;
+      --duration-base: 300ms;
+      --duration-media: 450ms;
+      --header-height: 210px;
+      --radius-sm: 9px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background: var(--paper);
+      color: var(--ink);
+      font: 15px/1.6 var(--sans);
+    }
+    body.menu-open, body.menu-closing, body.modal-open { overflow: hidden; }
+    body::before {
+      position: fixed;
+      z-index: 49;
+      inset: var(--header-height) 0 0;
+      background: rgba(24, 35, 38, .28);
+      content: "";
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity var(--duration-base) var(--ease-out-smooth), visibility var(--duration-base) var(--ease-out-smooth);
+    }
+    body.menu-open::before { opacity: 1; pointer-events: auto; visibility: visible; }
+    body.menu-closing::before { opacity: 0; pointer-events: none; visibility: visible; }
+    img, picture, video, iframe, canvas { max-width: 100%; }
+    video, iframe, canvas { display: block; width: 100%; }
+    video, canvas { height: auto; }
+    iframe { height: auto; aspect-ratio: 16 / 9; border: 0; }
+    a { color: inherit; text-decoration: none; transition: color var(--duration-fast) var(--ease-interactive); }
+    button, input { font: inherit; }
+    button, a { touch-action: manipulation; }
+    button {
+      cursor: pointer;
+      transition: transform var(--duration-fast) var(--ease-interactive), background-color var(--duration-fast) var(--ease-interactive), border-color var(--duration-fast) var(--ease-interactive), box-shadow var(--duration-fast) var(--ease-interactive), color var(--duration-fast) var(--ease-interactive);
+    }
+    button:active, .nav-cta:active, .mobile-booking:active { transform: scale(.97); }
+    .wrap { width: min(1200px, calc(100% - clamp(28px, 6vw, 64px))); margin: 0 auto; }
+
+    /* 2. Sticky header and navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(28, 25, 23, .08);
+      background: rgba(250, 248, 244, .92);
+      backdrop-filter: blur(10px);
+      transition: box-shadow var(--duration-base) var(--ease-interactive);
+    }
+    .site-header.is-scrolled { box-shadow: 0 4px 20px rgba(0, 0, 0, .04); }
+    .nav-shell {
+      width: 100%;
+      max-width: 1280px;
+      height: 210px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      margin: 0 auto;
+      padding: 8px clamp(1rem, 4vw, 2.5rem);
+    }
+    .brand {
+      display: inline-flex;
+      order: 2;
+      flex: 1 1 auto;
+      justify-content: center;
+      align-items: center;
+    }
+    .brand-logo {
+      display: block;
+      width: auto;
+      max-width: 240px;
+      height: 150px;
+      object-fit: contain;
+    }
+    .desktop-nav {
+      display: flex;
+      order: 1;
+      flex: 0 0 44px;
+      align-items: center;
+      justify-content: flex-end;
+      gap: clamp(24px, 2.25vw, 32px);
+    }
+    .desktop-nav a {
+      color: #34434a;
+      font-size: 15px;
+      font-weight: 500;
+      text-underline-offset: 5px;
+    }
+    .desktop-nav a:hover { color: var(--blue); text-decoration: underline; }
+    .nav-actions { display: none; }
+    .nav-cta, .primary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 20px;
+      border: 1px solid var(--blue);
+      border-radius: 9999px;
+      background: var(--blue);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      transition: transform var(--duration-fast) var(--ease-interactive), background-color var(--duration-fast) var(--ease-interactive), box-shadow var(--duration-fast) var(--ease-interactive), border-color var(--duration-fast) var(--ease-interactive);
+    }
+    .nav-cta:hover, .primary-button:hover {
+      background: var(--blue);
+      box-shadow: 0 4px 12px rgba(29, 164, 215, .2);
+      transform: translateY(-1px);
+    }
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #d8d1c6;
+      border-radius: 8px;
+      background: #fff;
+      color: #1f2933;
+    }
+    .mobile-booking {
+      display: none;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      color: #111;
+    }
+    .mobile-booking svg { display: block; width: 24px; height: 24px; }
+    .menu-toggle span,
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      position: relative;
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      content: "";
+      transition: transform var(--duration-fast) var(--ease-interactive), background-color var(--duration-fast) var(--ease-interactive);
+    }
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      position: absolute;
+      left: 0;
+    }
+    .menu-toggle span::before { top: -6px; }
+    .menu-toggle span::after { top: 6px; }
+    .menu-toggle[aria-expanded="true"] span { background: transparent; }
+    .menu-toggle[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span::after { top: 0; transform: rotate(-45deg); }
+    .mobile-nav {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      left: 0;
+      display: grid;
+      gap: 2px;
+      padding: 8px clamp(1rem, 4vw, 2.5rem) 18px;
+      border-bottom: 1px solid rgba(28, 25, 23, .1);
+      background: rgba(250, 248, 244, .98);
+      box-shadow: 0 12px 22px rgba(31, 41, 51, .1);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: opacity var(--duration-base) var(--ease-out-smooth), transform var(--duration-base) var(--ease-out-smooth), visibility var(--duration-base) var(--ease-out-smooth);
+      visibility: hidden;
+    }
+    .site-header.menu-open .mobile-nav {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+      visibility: visible;
+    }
+    .mobile-nav > a {
+      display: flex;
+      min-height: 48px;
+      align-items: center;
+      border-bottom: 1px solid rgba(28, 25, 23, .08);
+      color: #26363d;
+      font-size: 15px;
+      font-weight: 550;
+      transition: color var(--duration-fast) var(--ease-interactive), padding-left var(--duration-fast) var(--ease-interactive);
+    }
+    .mobile-nav > a:hover { padding-left: 6px; color: var(--blue); }
+    .mobile-contact {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0 18px;
+      padding-top: 8px;
+      color: #53636b;
+      font-size: 13px;
+    }
+    .mobile-contact strong { flex-basis: 100%; color: #7a634c; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+    .mobile-contact a { display: inline-flex; min-height: 44px; align-items: center; }
+    :focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+      transition: outline-offset var(--duration-fast) var(--ease-interactive);
+    }
+
+    .property-heading {
+      display: flex;
+      justify-content: center;
+      padding-top: clamp(24px, 3vw, 36px);
+      margin-bottom: 20px;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+    .heading-actions { display: inline-flex; flex: 0 0 auto; gap: .625rem; white-space: nowrap; }
+
+    /* 3. Listing actions and virtual tour */
+    .secondary-action {
+      display: inline-flex;
+      min-height: 40px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 16px;
+      border: 1px solid #d6cec1;
+      border-radius: 9999px;
+      background: #fff;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform var(--duration-fast) var(--ease-interactive), background-color var(--duration-fast) var(--ease-interactive), border-color var(--duration-fast) var(--ease-interactive), box-shadow var(--duration-fast) var(--ease-interactive);
+    }
+    .secondary-action:hover { border-color: #b9a990; background: #f5f2eb; transform: translateY(-1px); }
+    .action-icon { font-size: 18px; line-height: 1; transition: transform var(--duration-fast) var(--ease-out-smooth), color var(--duration-fast) var(--ease-interactive); }
+    .secondary-action:active .action-icon { transform: scale(1.2); }
+    .secondary-action[aria-pressed="true"] .action-icon { color: #b64949; transform: scale(1.12); }
+
+    .tour {
+      position: relative;
+      aspect-ratio: 16 / 7;
+      max-height: 650px;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: var(--blue);
+      color: white;
+      isolation: isolate;
+    }
+    .tour-picture {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .tour-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 52%;
+    }
+    .tour-dialog {
+      position: fixed;
+      inset: 0;
+      display: none;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      background: #000;
+      color: #fff;
+      opacity: 0;
+      transform: scale(.96) translateY(8px);
+      transition: opacity var(--duration-media) var(--ease-out-smooth), transform var(--duration-media) var(--ease-out-smooth), display var(--duration-media) allow-discrete;
+      transition-behavior: allow-discrete;
+    }
+    .tour-dialog[open] { display: block; opacity: 1; transform: scale(1) translateY(0); }
+    .tour-dialog.is-closing { opacity: 0; transform: scale(.96) translateY(8px); }
+    .tour-dialog::backdrop {
+      background: rgba(0, 0, 0, .88);
+      backdrop-filter: blur(0);
+      transition: opacity var(--duration-media) var(--ease-out-smooth), backdrop-filter var(--duration-media) var(--ease-out-smooth);
+    }
+    .tour-dialog[open]::backdrop { backdrop-filter: blur(8px); }
+    .tour-dialog.is-closing::backdrop { opacity: 0; backdrop-filter: blur(0); }
+    @starting-style {
+      .tour-dialog[open] { opacity: 0; transform: scale(.96) translateY(8px); }
+      .tour-dialog[open]::backdrop { opacity: 0; backdrop-filter: blur(0); }
+    }
+    .tour-dialog iframe {
+      display: block;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      max-width: none;
+      aspect-ratio: auto;
+      border: 0;
+      background: #000;
+    }
+    .tour-close {
+      position: absolute;
+      z-index: 3;
+      top: calc(env(safe-area-inset-top, 0px) + 20px);
+      right: calc(env(safe-area-inset-right, 0px) + 20px);
+      display: grid;
+      width: 52px;
+      height: 52px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .62);
+      border-radius: 12px;
+      background: rgba(30, 40, 40, .72);
+      color: #fff;
+      cursor: pointer;
+      transition: transform var(--duration-fast) var(--ease-interactive), background-color var(--duration-fast) var(--ease-interactive), border-color var(--duration-fast) var(--ease-interactive);
+    }
+    .tour-close svg { display: block; width: 28px; height: 28px; }
+    .tour-close:hover { background: rgba(255, 255, 255, .28); }
+    .tour-close-label {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: rgba(20, 28, 30, .88);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      line-height: 1;
+      opacity: 0;
+      pointer-events: none;
+      text-transform: uppercase;
+      transform: translateY(-4px);
+      transition: opacity var(--duration-fast) var(--ease-interactive), transform var(--duration-fast) var(--ease-interactive);
+      white-space: nowrap;
+    }
+    .tour-close:hover .tour-close-label,
+    .tour-close:focus-visible .tour-close-label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .tour::before {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(16, 33, 39, .48), transparent 70%), linear-gradient(0deg, rgba(15, 27, 31, .48), transparent 45%);
+      content: "";
+    }
+    .tour-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 2;
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+      width: min(100% - 32px, 800px);
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+    .tour-launch {
+      display: inline-flex;
+      width: min(100%, 350px);
+      min-height: 76px;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 14px 30px;
+      border: 0;
+      border-radius: 9999px;
+      background: #fff;
+      color: #17252a;
+      font: 600 19px/1.2 var(--sans);
+      box-shadow: 0 12px 30px rgba(0,0,0,.2);
+      transition: transform var(--duration-fast) var(--ease-interactive), box-shadow var(--duration-fast) var(--ease-interactive);
+    }
+    .tour-launch svg { display: block; width: 34px; height: 34px; flex: 0 0 auto; }
+    .tour-tips { width: 100%; margin-top: 4px; }
+    .tour-tips-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 8px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      text-shadow: 0 1px 5px rgba(0,0,0,.7);
+    }
+    .tour-tips-title::before, .tour-tips-title::after {
+      height: 1px;
+      flex: 1;
+      background: rgba(255,255,255,.56);
+      content: "";
+    }
+    .tour-tips-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .tour-tip {
+      display: grid;
+      justify-items: center;
+      gap: 5px;
+      color: #fff;
+      font-size: 12px;
+      line-height: 1.4;
+      text-shadow: 0 1px 5px rgba(0,0,0,.8);
+    }
+    .tour-tip--touch { display: none; }
+    .tour-tip svg { width: 25px; height: 25px; }
+    .tour-tip + .tour-tip { border-left: 1px solid rgba(255,255,255,.4); }
+    .tour-bottom {
+      position: absolute;
+      right: 24px;
+      bottom: 20px;
+      left: 24px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 2;
+    }
+    .tour-caption { font-size: 12px; text-shadow: 0 1px 5px #17252a; }
+    .tour-caption strong { display: block; font-size: 14px; }
+    /* 4. Photo gallery and lightbox */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .gallery-item {
+      position: relative;
+      display: block;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      padding: 0;
+      border: 0;
+      border-radius: var(--radius-md);
+      background: #d7ddda;
+      text-align: left;
+      cursor: zoom-in;
+    }
+    .gallery-item img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--duration-base) var(--ease-out-smooth);
+    }
+    .image-reveal {
+      opacity: 0;
+      transform: scale(1.015);
+      transition: opacity var(--duration-base) var(--ease-out-smooth), transform var(--duration-base) var(--ease-out-smooth);
+    }
+    .image-reveal.is-loaded { opacity: 1; transform: scale(1); }
+
+    .lightbox-dialog {
+      position: fixed;
+      inset: 0;
+      display: none;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: clamp(60px, 8vh, 84px) clamp(56px, 8vw, 112px) 28px;
+      overflow: hidden;
+      border: 0;
+      background: rgba(15, 20, 22, .96);
+      color: #fff;
+      opacity: 0;
+      transform: scale(.96) translateY(8px);
+      transition: opacity var(--duration-media) var(--ease-out-smooth), transform var(--duration-media) var(--ease-out-smooth), display var(--duration-media) allow-discrete;
+      transition-behavior: allow-discrete;
+    }
+    .lightbox-dialog[open] { display: flex; align-items: center; justify-content: center; opacity: 1; transform: scale(1) translateY(0); }
+    .lightbox-dialog.is-closing { opacity: 0; transform: scale(.96) translateY(8px); }
+    .lightbox-dialog::backdrop {
+      background: rgba(0, 0, 0, .86);
+      backdrop-filter: blur(0);
+      transition: opacity var(--duration-media) var(--ease-out-smooth), backdrop-filter var(--duration-media) var(--ease-out-smooth);
+    }
+    .lightbox-dialog[open]::backdrop { backdrop-filter: blur(8px); }
+    .lightbox-dialog.is-closing::backdrop { opacity: 0; backdrop-filter: blur(0); }
+    @starting-style {
+      .lightbox-dialog[open] { opacity: 0; transform: scale(.96) translateY(8px); }
+      .lightbox-dialog[open]::backdrop { opacity: 0; backdrop-filter: blur(0); }
+    }
+    .lightbox-figure { display: grid; width: 100%; height: 100%; min-height: 0; margin: 0; place-items: center; gap: 10px; }
+    .lightbox-figure img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 150px); object-fit: contain; border-radius: var(--radius-sm); transition: opacity var(--duration-base) var(--ease-out-smooth), transform var(--duration-base) var(--ease-out-smooth); }
+    .lightbox-figure figcaption { color: rgba(255,255,255,.82); font-size: 13px; text-align: center; }
+    .lightbox-control {
+      position: absolute;
+      z-index: 1;
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.45);
+      border-radius: 50%;
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      font-size: 26px;
+      transition: transform var(--duration-fast) var(--ease-interactive), background-color var(--duration-fast) var(--ease-interactive);
+    }
+    .lightbox-close { top: 14px; right: 16px; }
+    .lightbox-previous { top: 50%; left: 16px; transform: translateY(-50%); }
+    .lightbox-next { top: 50%; right: 16px; transform: translateY(-50%); }
+    .lightbox-control:hover { background: rgba(255,255,255,.25); }
+    .lightbox-previous:hover, .lightbox-next:hover { transform: translateY(-50%); }
+    .lightbox-previous:active, .lightbox-next:active { transform: translateY(-50%) scale(.97); }
+    .action-toast {
+      position: fixed;
+      z-index: 100;
+      right: 20px;
+      bottom: 20px;
+      max-width: min(360px, calc(100vw - 40px));
+      padding: 12px 18px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: var(--radius-md);
+      background: #202b30;
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(0,0,0,.18);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity var(--duration-base) var(--ease-out-smooth), transform var(--duration-base) var(--ease-out-smooth);
+    }
+    .action-toast.is-visible { opacity: 1; transform: translateY(0); }
+    @media (hover: hover) {
+      button:hover, .nav-cta:hover, .mobile-booking:hover { transform: translateY(-1px); }
+      .gallery-item:hover img { transform: scale(1.035); }
+      .tour-launch:hover { transform: translateY(-1px); box-shadow: 0 15px 34px rgba(0,0,0,.25); }
+      .room-card:hover img { transform: scale(1.015); }
+    }
+
+    /* 5. Property details and booking */
+    .content-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+      align-items: start;
+      gap: clamp(24px, 4vw, 56px);
+      padding: clamp(32px, 5vw, 64px) 0 clamp(56px, 8vw, 100px);
+    }
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px 22px;
+      padding: 0 0 22px;
+      border-bottom: 1px solid var(--line);
+      color: #68777b;
+      font-size: 12px;
+    }
+    .section-nav a { display: inline-flex; min-height: 44px; align-items: center; }
+    .section-nav a:first-child { color: var(--blue); font-weight: 700; }
+    section { scroll-margin-top: calc(var(--header-height) + 16px); }
+    .details { padding: clamp(24px, 3vw, 34px) 0 30px; border-bottom: 1px solid var(--line); }
+    .section-kicker { margin-bottom: 7px; color: #9a8b70; font-size: 10px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+    h2 { margin-bottom: 16px; font: clamp(1.55rem, 3vw, 1.875rem)/1.25 var(--serif); letter-spacing: -.01em; }
+    h3 { margin-bottom: 8px; font: clamp(1.2rem, 2.5vw, 1.35rem)/1.3 var(--serif); }
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 24px 0 28px;
+    }
+    .fact { min-height: 80px; padding: 13px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: rgba(255,255,255,.45); text-align: center; }
+    .fact b { display: block; font: 21px var(--serif); }
+    .fact span { color: var(--muted); font-size: 11px; }
+    .description { max-width: 700px; color: #687579; font-size: 14px; }
+    .description p { margin-bottom: 13px; }
+    .amenities { padding: clamp(24px, 3vw, 32px) 0; border-bottom: 1px solid var(--line); }
+    .amenity-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px 20px; margin-top: 20px; }
+    .amenity { display: flex; align-items: center; gap: 10px; color: #526166; font-size: 13px; }
+    .amenity-icon { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: #7e927f; font-size: 15px; }
+    .rooms { padding: 32px 0; border-bottom: 1px solid var(--line); }
+    .room-card {
+      display: grid;
+      grid-template-columns: minmax(170px, 240px) minmax(0, 1fr);
+      gap: 18px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: rgba(255,255,255,.5);
+    }
+    .room-card img { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: var(--radius-sm); object-fit: cover; object-position: center; transition: transform var(--duration-base) var(--ease-out-smooth); }
+    .room-card p { margin-bottom: 7px; color: var(--muted); font-size: 12px; }
+    .room-meta { color: #526166; font-size: 12px; }
+    .location-section { padding-top: 32px; }
+    .location-image {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 5;
+      min-height: 150px;
+      margin-top: 17px;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .booking {
+      position: sticky;
+      top: 24px;
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      box-shadow: 0 12px 36px rgba(37, 54, 57, .06);
+    }
+    .booking-price { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+    .booking-price strong { font: 27px var(--serif); }
+    .booking-price span { color: var(--muted); font-size: 12px; }
+    .booking-note { margin: -10px 0 17px; color: var(--muted); font-size: 11px; }
+    .date-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; overflow: hidden; border: 1px solid #dfe3e1; border-radius: var(--radius-sm); }
+    .date-field { min-width: 0; padding: 10px 11px; }
+    .date-field + .date-field { border-left: 1px solid #dfe3e1; }
+    .date-field label { display: block; color: #879195; font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .date-field input { width: 100%; min-width: 0; padding: 3px 0 0; border: 0; outline: none; color: var(--ink); font-size: 12px; }
+    .guests { display: flex; justify-content: space-between; margin: 10px 0 16px; padding: 11px; border: 1px solid #dfe3e1; border-radius: var(--radius-sm); color: #687579; font-size: 12px; }
+    .booking .primary-button { width: 100%; min-height: 45px; }
+    .booking-fineprint { margin: 10px 0 17px; color: var(--muted); font-size: 10px; text-align: center; }
+    .booking-rule { height: 1px; margin: 15px 0; background: var(--line); }
+    .booking-foot { display: flex; justify-content: space-between; color: #687579; font-size: 11px; }
+    .booking-foot strong { color: var(--ink); }
+    .availability { margin-top: 20px; padding: 13px; border-radius: var(--radius-sm); background: #f3f5f1; color: #63716c; font-size: 11px; }
+
+    /* 6. Resort footer */
+    footer {
+      padding: clamp(42px, 6vw, 74px) 0;
+      color: #fff;
+      background:
+        linear-gradient(90deg, rgba(43, 39, 31, .62), rgba(43, 39, 31, .54)),
+        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2200&q=85") center 58% / cover no-repeat;
+    }
+    .footer-inner {
+      display: grid;
+      gap: 24px;
+    }
+    .footer-brand { display: flex; justify-content: center; }
+    .footer-logo { display: block; width: min(100%, 220px); height: 190px; object-fit: contain; object-position: center; }
+    .footer-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 34px;
+    }
+    .footer-column h2 { margin: 3px 0 15px; font: 700 12px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+    .footer-column p { margin: 0 0 12px; }
+    .footer-column a {
+      display: block;
+      margin: 0 0 8px;
+      transition: opacity var(--duration-fast) var(--ease-interactive);
+    }
+    .footer-column a:hover { color: #fff; opacity: .82; text-decoration: underline; text-underline-offset: 3px; }
+    .footer-contact { overflow-wrap: anywhere; }
+    .footer-phones { margin-top: 30px !important; color: #ffbf18; font-size: 18px; font-weight: 700; }
+    /* 7. Responsive layouts */
+    @media (max-width: 767px) {
+      :root { --header-height: 144px; }
+      .site-header { background: #fff; }
+      .nav-shell { position: relative; height: 144px; flex-direction: row; justify-content: center; padding: 0; gap: 0; }
+      .brand { position: absolute; left: 50%; transform: translateX(-50%); }
+      .brand-logo { height: 120px; max-width: 160px; }
+      .desktop-nav { display: none; }
+      .nav-actions {
+        position: absolute;
+        top: 50%;
+        right: 16px;
+        left: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transform: translateY(-50%);
+      }
+      .menu-toggle { display: inline-flex; flex: 0 0 44px; border: 0; background: transparent; color: #111; }
+      .mobile-booking { display: inline-flex; flex: 0 0 44px; }
+      .property-heading { justify-content: center; padding-top: 20px; margin-bottom: 16px; }
+      .heading-actions { gap: 6px; }
+      .secondary-action { min-height: 44px; padding-inline: 12px; font-size: 12px; }
+      .heading-actions .nav-cta { min-height: 44px; padding: 8px 12px; font-size: 12px; }
+      .lightbox-dialog { padding: 60px 48px 24px; }
+      .lightbox-previous { left: 8px; }
+      .lightbox-next { right: 8px; }
+    }
+    @media (max-width: 850px) {
+      .wrap { width: min(100% - 36px, 700px); }
+      .tour { aspect-ratio: 3 / 2; max-height: none; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .content-layout { grid-template-columns: 1fr; gap: 25px; padding-top: 32px; }
+      .booking { position: static; grid-row: 1; }
+      .details { padding-top: 27px; }
+      .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 22px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: calc(100% - 28px); }
+      .tour { aspect-ratio: 4 / 3; }
+      .tour-bottom { right: 14px; bottom: 14px; left: 14px; }
+      .tour-center { width: min(100% - 24px, 500px); gap: 6px; }
+      .tour-launch { width: min(100%, 280px); min-height: 56px; gap: 10px; padding: 10px 18px; font-size: 16px; }
+      .tour-launch svg { width: 26px; height: 26px; }
+      .tour-tips { margin-top: 2px; }
+      .tour-tips-title { gap: 8px; margin-bottom: 4px; font-size: 10px; }
+      .tour-tips-list { gap: 5px; }
+      .tour-tip { gap: 3px; font-size: 9px; line-height: 1.25; }
+      .tour-tip svg { width: 19px; height: 19px; }
+      .gallery { gap: 6px; }
+      .lightbox-dialog { padding: 58px 42px 22px; }
+      .lightbox-control { width: 44px; height: 44px; }
+      .lightbox-close { top: 8px; right: 8px; }
+      .lightbox-previous { left: 4px; }
+      .lightbox-next { right: 4px; }
+      .content-layout { padding-bottom: 60px; }
+      .section-nav { gap: 8px 15px; overflow: hidden; max-height: 74px; }
+      .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .amenity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 8px; }
+      .room-card { grid-template-columns: 1fr; }
+      .room-card img { width: 100%; max-height: 320px; }
+      .location-image { aspect-ratio: 16 / 9; }
+      .footer-inner { justify-items: center; gap: 24px; text-align: center; }
+      .footer-columns { grid-template-columns: 1fr; justify-items: center; gap: 24px; width: 100%; }
+      .footer-column { width: 100%; max-width: 380px; }
+      .footer-logo { width: 170px; height: 145px; margin: 0 auto 16px; object-position: center; }
+      footer {
+        background-image:
+          linear-gradient(90deg, rgba(43, 39, 31, .62), rgba(43, 39, 31, .54)),
+          url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80");
+      }
+    }
+    @media (max-width: 360px) {
+      .tour-center { top: 46%; gap: 2px; }
+      .tour-bottom { bottom: 8px; }
+      .tour-caption { font-size: 10px; }
+      .tour-caption strong { font-size: 12px; }
+      .tour-launch { width: min(100%, 250px); min-height: 50px; gap: 8px; padding: 8px 16px; font-size: 15px; }
+      .tour-launch svg { width: 24px; height: 24px; }
+      .tour-tip { font-size: 8px; }
+    }
+    @media (pointer: coarse), (any-pointer: coarse), (max-width: 850px) {
+      .tour-tips-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tour-tip--mouse, .tour-tip--keyboard { display: none; }
+      .tour-tip--touch { display: grid; }
+      .tour-tip + .tour-tip { border-left: 0; }
+    }
+    @media (max-height: 500px) and (orientation: landscape) {
+      .tour { aspect-ratio: 16 / 8; }
+    }
+    /* 8. Reduced-motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+      .image-reveal, .image-reveal.is-loaded, .tour-dialog, .tour-dialog[open],
+      .tour-dialog.is-closing, .lightbox-dialog, .lightbox-dialog[open],
+      .lightbox-dialog.is-closing { transform: none !important; }
+      .mobile-nav { transform: none !important; }
+      .gallery-item:hover img, .room-card:hover img, .tour-launch:hover,
+      button:hover, button:active, .nav-cta:hover, .mobile-booking:hover,
+      .secondary-action:hover, .action-toast, .action-toast.is-visible { transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Site header and responsive navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell">
+      <a class="brand" href="#" aria-label="Sun n' Sand Beach Resort and UrbanPoint home">
+        <img class="brand-logo" src="media/sns%20logo.svg" alt="Sun n' Sand Beach Resort and UrbanPoint">
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#rooms">Our Room</a>
+        <a href="#location">Discover Kikambala</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-label="Open menu" aria-controls="mobileNav">
+          <span aria-hidden="true"></span>
+        </button>
+        <a class="mobile-booking" href="#booking" aria-label="Enquire about a stay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+            <path d="M16 2v4M8 2v4M3 9h18"></path>
+            <circle cx="18" cy="18" r="4" fill="#fff"></circle>
+            <path d="M18 16.5v3M16.5 18h3"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true">
+      <a href="#rooms">Our Room</a>
+      <a href="#location">Discover Kikambala</a>
+      <div class="mobile-contact">
+        <strong>Quick contact</strong>
+        <a href="tel:+254733644555">Call +254 733 644 555</a>
+        <a href="mailto:hello@sunnsand.co.ke">Email the resort</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <h1 class="visually-hidden">Sun n' Sand Beach Resort &amp; UrbanPoint — Kikambala, Kilifi, Kenya</h1>
+    <!-- Listing actions and virtual tour -->
+    <div class="property-heading">
+      <div class="heading-actions">
+        <button class="secondary-action" id="saveListing" type="button" aria-label="Save Sun n' Sand" aria-pressed="false">
+          <span class="action-icon" aria-hidden="true">♡</span><span>Save</span>
+        </button>
+        <button class="secondary-action" id="shareListing" type="button" aria-label="Share Sun n' Sand">
+          <span class="action-icon" aria-hidden="true">↗</span><span>Share</span>
+        </button>
+        <a class="nav-cta" href="#booking">Enquire</a>
+      </div>
+    </div>
+    <div class="action-toast" id="actionToast" role="status" aria-live="polite"></div>
+
+    <section class="tour" id="roomTour" aria-label="Standard room virtual tour">
+      <picture class="tour-picture">
+        <img class="tour-image" src="media/img/front.jpg" alt="Sun n' Sand virtual tour preview" fetchpriority="high" decoding="async">
+      </picture>
+      <div class="tour-center">
+        <button class="tour-launch" id="startTour" type="button" aria-controls="tourFrame">
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 11a12 12 0 0 1 20-3l2 2"></path>
+            <path d="M29 5v5h-5M29 25a12 12 0 0 1-20 3l-2-2"></path>
+            <path d="M7 31v-5h5"></path>
+            <text x="7" y="21" fill="currentColor" stroke="none" font-family="Arial, sans-serif" font-size="9" font-weight="700">360°</text>
+          </svg>
+          <span>Take a Virtual Tour</span>
+        </button>
+        <div class="tour-tips" role="group" aria-label="Virtual tour tips">
+          <p class="tour-tips-title">Tips</p>
+          <div class="tour-tips-list">
+            <div class="tour-tip tour-tip--mouse">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="7" y="3" width="10" height="18" rx="5"></rect>
+                <path d="M12 7v4M7 10h10"></path>
+              </svg>
+              <span>Click &amp; drag to look around</span>
+            </div>
+            <div class="tour-tip tour-tip--keyboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <path d="M12 7v6m0 0-2.5-2.5M12 13l2.5-2.5M6 17h.01M10 17h.01M14 17h.01M18 17h.01"></path>
+              </svg>
+              <span>Use arrow keys or W, A, S, D to move</span>
+            </div>
+            <div class="tour-tip tour-tip--touch">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="2" width="14" height="20" rx="3"></rect>
+                <path d="M12 17v-6m0 0-2 2m2-2 2 2"></path>
+              </svg>
+              <span>Swipe to look around</span>
+            </div>
+            <div class="tour-tip tour-tip--sound">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 13v-2a9 9 0 0 1 18 0v2"></path>
+                <rect x="3" y="12" width="4" height="8" rx="2"></rect>
+                <rect x="17" y="12" width="4" height="8" rx="2"></rect>
+              </svg>
+              <span>Enable sound in Settings for a better experience</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tour-bottom">
+        <div class="tour-caption"><strong>Standard room</strong>01 / 01 room</div>
+      </div>
+    </section>
+
+    <dialog class="tour-dialog" id="tourDialog" aria-label="Sun n' Sand virtual tour">
+      <button class="tour-close" id="closeTour" type="button" aria-label="Exit virtual tour">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 21H19a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4"></path>
+          <polyline points="8 17 3 12 8 7"></polyline>
+          <line x1="3" y1="12" x2="15" y2="12"></line>
+        </svg>
+        <span class="tour-close-label" aria-hidden="true">Exit</span>
+      </button>
+      <iframe id="tourFrame" title="Interactive virtual tour of the Sun n' Sand room" data-src="media/tour/index.html" allow="fullscreen; gyroscope; accelerometer"></iframe>
+    </dialog>
+
+    <!-- Property photo gallery -->
+    <div class="gallery" aria-label="Property photo gallery">
+      <button class="gallery-item" type="button" aria-label="Open balcony photo">
+        <img src="media/img/balcony.jpg" alt="Balcony overlooking the coast at Sun n' Sand" loading="lazy" decoding="async">
+      </button>
+      <button class="gallery-item" type="button" aria-label="Open pool photo">
+        <img src="media/img/pool1.jpg" alt="Pool and palms at Sun n' Sand" loading="lazy" decoding="async">
+      </button>
+      <button class="gallery-item" type="button" aria-label="Open guest room photo">
+        <img src="media/img/apt.jpg" alt="Apartments at Sun n' Sand" loading="lazy" decoding="async">
+      </button>
+      <button class="gallery-item" type="button" aria-label="Open second pool photo">
+        <img src="media/img/pool2.jpg" alt="Pool at Sun n' Sand" loading="lazy" decoding="async">
+      </button>
+    </div>
+    <dialog class="lightbox-dialog" id="galleryDialog" aria-label="Property photo viewer">
+      <button class="lightbox-control lightbox-close" id="closeGallery" type="button" aria-label="Close photo viewer">×</button>
+      <button class="lightbox-control lightbox-previous" id="previousPhoto" type="button" aria-label="Previous photo">‹</button>
+      <figure class="lightbox-figure">
+        <img id="lightboxImage" alt="">
+        <figcaption id="lightboxCaption"></figcaption>
+      </figure>
+      <button class="lightbox-control lightbox-next" id="nextPhoto" type="button" aria-label="Next photo">›</button>
+    </dialog>
+
+    <!-- Property details and booking -->
+    <div class="content-layout">
+      <div class="property-content">
+        <nav class="section-nav" aria-label="Room information">
+          <a href="#details">Overview</a>
+          <a href="#amenities">Amenities</a>
+          <a href="#rooms">Room</a>
+          <a href="#location">Location</a>
+          <a href="#house-rules">House rules</a>
+        </nav>
+
+        <section class="details" id="details">
+          <div class="section-kicker">A coastal escape</div>
+          <h2>Space to slow down by the Indian Ocean</h2>
+          <div class="facts">
+            <div class="fact"><b>2</b><span>Guests</span></div>
+            <div class="fact"><b>1</b><span>Room</span></div>
+            <div class="fact"><b>1</b><span>Bathroom</span></div>
+            <div class="fact"><b>33 m²</b><span>Room size</span></div>
+          </div>
+          <div class="description">
+            <p>Set along the coast in Kikambala, Kilifi, Sun N Sands offers a relaxed beachside stay with welcoming spaces to gather, unwind and enjoy the Indian Ocean air.</p>
+            <p>Make time for a slow breakfast, an afternoon by the water and easy evenings with family and friends.</p>
+          </div>
+        </section>
+
+        <section class="amenities" id="amenities">
+          <div class="section-kicker">Thoughtful comforts</div>
+          <h2>Facilities & amenities</h2>
+          <div class="amenity-grid">
+            <div class="amenity"><span class="amenity-icon">☀</span>Sea-view terrace</div>
+            <div class="amenity"><span class="amenity-icon">♨</span>Outdoor dining</div>
+            <div class="amenity"><span class="amenity-icon">◌</span>Air conditioning</div>
+            <div class="amenity"><span class="amenity-icon">⌘</span>Complimentary Wi-Fi</div>
+            <div class="amenity"><span class="amenity-icon">♡</span>Pets allowed</div>
+          </div>
+        </section>
+
+        <section class="rooms" id="rooms">
+          <div class="section-kicker">Rest easy</div>
+          <h2>Your private room</h2>
+          <article class="room-card">
+            <img src="media/img/room2.jpg" alt="A standard guest room at Sun N Sands" loading="lazy" decoding="async">
+            <div>
+              <h3>Standard room</h3>
+              <p>A private hotel room for up to two people sharing, with one bathroom and space to settle in comfortably.</p>
+              <div class="room-meta">1 room &nbsp;·&nbsp; Up to 2 guests sharing &nbsp;·&nbsp; 1 bathroom &nbsp;·&nbsp; 33 m²</div>
+            </div>
+          </article>
+        </section>
+
+        <section class="location-section" id="location">
+          <div class="section-kicker">The coast at your doorstep</div>
+          <h2>Discover Kikambala, Kilifi</h2>
+          <p class="description">Find us in Kikambala, along the coast of Kilifi County, off Malindi Road between Mtwapa and Kilifi.</p>
+          <img class="location-image" src="media/img/overview.jpg" alt="Overview of Sun n' Sand Beach Resort in Kikambala" loading="lazy" decoding="async">
+        </section>
+        <section class="location-section" id="house-rules">
+          <div class="section-kicker">Before you arrive</div>
+          <h2>House rules</h2>
+          <p class="description">Check-in from 2:00 pm · Check-out by 10:00 am<br>Quiet enjoyment of the resort is appreciated. Please enquire about pets and events before booking.</p>
+        </section>
+      </div>
+
+      <aside class="booking" id="booking" aria-label="Check availability">
+        <div class="booking-price"><strong>KSh 10,500</strong><span>per room · per night</span></div>
+        <p class="booking-note">Rates shown in Kenyan shillings.</p>
+        <div class="date-fields">
+          <div class="date-field"><label for="checkin">Check-in</label><input id="checkin" type="text" placeholder="Add date" data-date-input></div>
+          <div class="date-field"><label for="checkout">Check-out</label><input id="checkout" type="text" placeholder="Add date" data-date-input></div>
+        </div>
+        <div class="guests"><span>Guests</span><strong>2 guests &nbsp;⌄</strong></div>
+        <button class="primary-button" id="checkAvailability" type="button">Check availability</button>
+        <p class="booking-fineprint">You won't be charged yet</p>
+        <div class="booking-rule"></div>
+        <div class="booking-foot"><span>Standard room</span><strong>For 2</strong></div>
+        <div class="availability" id="availability-message" hidden>Thanks for your interest. Add your dates and our villa team will help with availability.</div>
+        <div class="availability">Need help planning your stay? <a href="mailto:hello@sunnsand.co.ke"><strong>Talk to our team →</strong></a></div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Resort footer -->
+  <footer>
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo" src="media/sns%20logo.svg" alt="Sun n' Sand Beach Resort and UrbanPoint">
+      </div>
+      <div class="footer-columns">
+        <section class="footer-column footer-contact">
+          <h2>Contact us</h2>
+          <a href="mailto:admin@sunnsand.co.ke">admin@sunnsand.co.ke</a>
+          <a href="mailto:hello@sunnsand.co.ke">hello@sunnsand.co.ke</a>
+          <p>Sun N Sand Beach Resort,<br>Off Malindi Road,<br>Kikambala, Mtwapa, Kenya</p>
+          <a class="footer-phones" href="tel:+254733644555">+254 733 644 555</a>
+          <a class="footer-phones" href="tel:+254722204333">+254 722 204 333</a>
+        </section>
+        <section class="footer-column">
+          <h2>Join our mailing list</h2>
+          <p>Get exclusive offers, discounts, travel tips and all the latest updates.</p>
+        </section>
+      </div>
+    </div>
+  </footer>
+  <!-- Page interactions -->
+  <script>
+    // 1. Shared elements and state
+    const siteHeader = document.getElementById("siteHeader");
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileNav = document.getElementById("mobileNav");
+    const saveListing = document.getElementById("saveListing");
+    const shareListing = document.getElementById("shareListing");
+    const actionToast = document.getElementById("actionToast");
+    const checkAvailability = document.getElementById("checkAvailability");
+    const availabilityMessage = document.getElementById("availability-message");
+    const startTour = document.getElementById("startTour");
+    const tourDialog = document.getElementById("tourDialog");
+    const closeTour = document.getElementById("closeTour");
+    const tourFrame = document.getElementById("tourFrame");
+    const galleryDialog = document.getElementById("galleryDialog");
+    const closeGallery = document.getElementById("closeGallery");
+    const previousPhoto = document.getElementById("previousPhoto");
+    const nextPhoto = document.getElementById("nextPhoto");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const galleryImages = Array.from(document.querySelectorAll(".gallery-item img"));
+    let galleryIndex = 0;
+    let menuCloseTimer;
+    let toastTimer;
+
+    // 2. Image loading and action feedback
+    function revealImage(image) {
+      image.classList.add("image-reveal");
+      const finish = function () {
+        requestAnimationFrame(function () {
+          image.classList.add("is-loaded");
+        });
+      };
+      if (image.complete) {
+        finish();
+      } else {
+        image.addEventListener("load", finish, { once: true });
+        image.addEventListener("error", finish, { once: true });
+      }
+    }
+
+    document.querySelectorAll("img:not(#lightboxImage)").forEach(revealImage);
+    document.querySelectorAll("[data-date-input]").forEach(function (input) {
+      input.addEventListener("focus", function () {
+        input.type = "date";
+      });
+    });
+
+    checkAvailability.addEventListener("click", function () {
+      availabilityMessage.hidden = false;
+    });
+
+    function showToast(message) {
+      actionToast.textContent = message;
+      actionToast.classList.add("is-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        actionToast.classList.remove("is-visible");
+      }, 2600);
+    }
+
+    saveListing.addEventListener("click", function () {
+      const saved = saveListing.getAttribute("aria-pressed") !== "true";
+      saveListing.setAttribute("aria-pressed", String(saved));
+      saveListing.setAttribute("aria-label", saved ? "Remove Sun n' Sand from saved places" : "Save Sun n' Sand");
+      saveListing.querySelector(".action-icon").textContent = saved ? "♥" : "♡";
+      showToast(saved ? "Sun n' Sand saved." : "Removed from saved places.");
+    });
+
+    shareListing.addEventListener("click", async function () {
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: document.title, url: window.location.href });
+          showToast("Link shared.");
+        } else if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(window.location.href);
+          showToast("Link copied.");
+        } else {
+          showToast("Copy this page address to share it.");
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") showToast("Sharing failed. Copy this page address to share it.");
+      }
+    });
+
+    // 3. Gallery and dialog behavior
+    function closeDialog(dialog) {
+      if (!dialog.open || dialog.classList.contains("is-closing")) return;
+      dialog.classList.add("is-closing");
+      let completed = false;
+      let fallbackTimer;
+      const finish = function () {
+        if (completed) return;
+        completed = true;
+        clearTimeout(fallbackTimer);
+        dialog.removeEventListener("transitionend", onTransitionEnd);
+        if (dialog.open) dialog.close();
+      };
+      const onTransitionEnd = function (event) {
+        if (event.target === dialog && event.propertyName === "opacity") finish();
+      };
+      dialog.addEventListener("transitionend", onTransitionEnd);
+      fallbackTimer = setTimeout(finish, 500);
+    }
+
+    function syncModalScrollLock() {
+      document.body.classList.toggle("modal-open", tourDialog.open || galleryDialog.open);
+    }
+
+    function setLightboxPhoto(index) {
+      galleryIndex = (index + galleryImages.length) % galleryImages.length;
+      const source = galleryImages[galleryIndex];
+      lightboxImage.classList.remove("is-loaded");
+      lightboxImage.classList.add("image-reveal");
+      lightboxImage.src = source.currentSrc || source.src;
+      lightboxImage.alt = source.alt;
+      lightboxCaption.textContent = source.alt;
+      if (lightboxImage.complete && lightboxImage.naturalWidth) {
+        requestAnimationFrame(function () {
+          lightboxImage.classList.add("is-loaded");
+        });
+      } else {
+        lightboxImage.addEventListener("load", function () {
+          lightboxImage.classList.add("is-loaded");
+        }, { once: true });
+        lightboxImage.addEventListener("error", function () {
+          lightboxImage.classList.add("is-loaded");
+        }, { once: true });
+      }
+    }
+
+    document.querySelectorAll(".gallery-item").forEach(function (item, index) {
+      item.addEventListener("click", function () {
+        setLightboxPhoto(index);
+        galleryDialog.classList.remove("is-closing");
+        galleryDialog.showModal();
+        syncModalScrollLock();
+      });
+    });
+
+    function moveGallery(direction) {
+      setLightboxPhoto(galleryIndex + direction);
+    }
+
+    previousPhoto.addEventListener("click", function () { moveGallery(-1); });
+    nextPhoto.addEventListener("click", function () { moveGallery(1); });
+    closeGallery.addEventListener("click", function () { closeDialog(galleryDialog); });
+    galleryDialog.addEventListener("click", function (event) {
+      if (event.target === galleryDialog) closeDialog(galleryDialog);
+    });
+    galleryDialog.addEventListener("cancel", function (event) {
+      event.preventDefault();
+      closeDialog(galleryDialog);
+    });
+    galleryDialog.addEventListener("close", function () {
+      galleryDialog.classList.remove("is-closing");
+      syncModalScrollLock();
+    });
+
+    // 4. Virtual tour
+    startTour.addEventListener("click", function () {
+      tourFrame.src = tourFrame.dataset.src;
+      tourDialog.classList.remove("is-closing");
+      tourDialog.showModal();
+      syncModalScrollLock();
+    });
+
+    closeTour.addEventListener("click", function () {
+      closeDialog(tourDialog);
+    });
+
+    tourDialog.addEventListener("click", function (event) {
+      if (event.target === tourDialog) closeDialog(tourDialog);
+    });
+    tourDialog.addEventListener("cancel", function (event) {
+      event.preventDefault();
+      closeDialog(tourDialog);
+    });
+
+    function handleModalKeys(event) {
+      if (event.key === "Escape" && (tourDialog.open || galleryDialog.open)) {
+        event.preventDefault();
+        event.stopPropagation();
+        closeDialog(galleryDialog.open ? galleryDialog : tourDialog);
+      } else if (galleryDialog.open && event.key === "ArrowRight") {
+        event.preventDefault();
+        moveGallery(1);
+      } else if (galleryDialog.open && event.key === "ArrowLeft") {
+        event.preventDefault();
+        moveGallery(-1);
+      }
+    }
+
+    document.addEventListener("keydown", handleModalKeys, true);
+    tourFrame.addEventListener("load", function () {
+      tourFrame.contentDocument.addEventListener("keydown", handleModalKeys, true);
+    });
+
+    tourDialog.addEventListener("close", function () {
+      tourFrame.removeAttribute("src");
+      tourDialog.classList.remove("is-closing");
+      syncModalScrollLock();
+    });
+
+    // 5. Mobile navigation
+    function setMobileMenuOpen(open) {
+      clearTimeout(menuCloseTimer);
+      if (open) {
+        document.body.classList.remove("menu-closing");
+        document.body.classList.add("menu-open");
+      } else {
+        document.body.classList.remove("menu-open");
+        document.body.classList.add("menu-closing");
+        menuCloseTimer = setTimeout(function () {
+          document.body.classList.remove("menu-closing");
+        }, 300);
+      }
+      siteHeader.classList.toggle("menu-open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      mobileNav.setAttribute("aria-hidden", String(!open));
+    }
+
+    menuToggle.addEventListener("click", function () {
+      setMobileMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    mobileNav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        setMobileMenuOpen(false);
+      });
+    });
+
+    document.addEventListener("click", function (event) {
+      if (menuToggle.getAttribute("aria-expanded") === "true" && !siteHeader.contains(event.target)) {
+        setMobileMenuOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+        setMobileMenuOpen(false);
+        menuToggle.focus();
+      }
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth >= 768 && menuToggle.getAttribute("aria-expanded") === "true") {
+        setMobileMenuOpen(false);
+      }
+    });
+
+    // 6. Sticky header shadow
+    function updateHeaderShadow() {
+      siteHeader.classList.toggle("is-scrolled", window.scrollY > 8);
+    }
+
+    window.addEventListener("scroll", updateHeaderShadow, { passive: true });
+    updateHeaderShadow();
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: accelerometer=(self), gyroscope=(self), fullscreen=(self)
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' 'sha256-KrnvEs60dSQZMgrV6/Exx15toRX1raWkhHWxwO815Bc=' 'sha256-ARVKDGUt5iazjcR6445ZI1ywvUislW7lzDDqRc/rrFM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self'; frame-src 'self'; media-src 'self' data: blob:; worker-src 'self' blob:; upgrade-insecure-requests

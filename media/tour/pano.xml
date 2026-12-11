@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tour apprev="22523" appversion="8.0" hassounds="0" start="node1">
+  <panorama hideabout="1" id="node1">
+    <input height="3789" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node1/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="3789">
+      <level height="3789" predecode="0" preload="0" width="3789"/>
+      <level height="1894" predecode="0" preload="0" width="1894"/>
+      <level height="947" predecode="1" preload="1" width="947"/>
+      <preview color="0x808080" strip="1"/>
+    </input>
+    <userdata altitude="-11.90" author="" capturedatetime="2026-11-26T12:44:40" comment="" copyright="" customnodeid="" datetime="" description="" heading="0" hideinlist="0" info="" latitude="-3.89858333" longitude="39.79236111" nodeid="node1" source="" tags="room" title="Entry"/>
+    <view fovmode="2" pannorth="0">
+      <start fov="120" pan="-24.06" projection="4" tilt="-2.75"/>
+      <flyin fov="170" pan="0" projection="9" tilt="-90"/>
+      <min fov="1" pan="0" tilt="-80"/>
+      <max fov="120" fovfisheye="360" fovstereographic="270" pan="360" scaletofit="0" tilt="90"/>
+    </view>
+    <hotspots>
+      <hotspot description="" id="Point01" pan="-73.64" skinid="ht_node" target="" tilt="4.19" title="Bathroom" url="{node5}"/>
+      <hotspot description="" distance="11.1287" id="Point02" pan="17.25" skinid="ht_node" target="" tilt="-1.87" title="Living Space" url="{node2}"/>
+    </hotspots>
+    <media/>
+    <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
+  </panorama>
+  <panorama hideabout="1" id="node2">
+    <input height="3789" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node2/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="3789">
+      <level height="3789" predecode="0" preload="0" width="3789"/>
+      <level height="1894" predecode="0" preload="0" width="1894"/>
+      <level height="947" predecode="1" preload="1" width="947"/>
+      <preview color="0x808080" strip="1"/>
+    </input>
+    <userdata altitude="-19.80" author="" capturedatetime="2026-11-26T12:50:08" comment="" copyright="" customnodeid="" datetime="" description="" heading="0" hideinlist="0" info="" latitude="-3.89850000" longitude="39.79241667" nodeid="node2" source="" tags="room" title="Living Space"/>
+    <view fovmode="2" pannorth="0">
+      <start fov="100" pan="-177.8" projection="4" tilt="-12"/>
+      <flyin fov="170" pan="0" projection="9" tilt="-90"/>
+      <min fov="1" pan="0" tilt="-82"/>
+      <max fov="120" fovfisheye="360" fovstereographic="270" pan="360" scaletofit="0" tilt="90"/>
+    </view>
+    <hotspots>
+      <hotspot description="" distance="11.1287" id="Point01" pan="60.27" skinid="ht_node" target="" tilt="-0.72" title="Entry" url="{node1}"/>
+      <hotspot description="" distance="3.08074" id="Point02" pan="-135.15" skinid="ht_node" target="" tilt="-2.23" title="Balcony" url="{node3}"/>
+      <hotspot description="Stay cool and comfortable around the clock. Whether you’re escaping the midday heat or winding down for the evening, modern climate control keeps the space crisp and inviting. Keep exploring to see every detail designed for your stay." id="Point03" pan="59.37" skinid="ht_info" target="" tilt="15.15" title="24/7 Air-Conditioning" url=""/>
+      <hotspot description="Make yourself right at home. Whether you're winding down with a warm cup of tea or treating the kids to hot cocoa, we’ve got you completely sorted. Click through to explore the amenities waiting for you." id="Point04" pan="32.71" skinid="ht_info" target="" tilt="-8.22" title="Hot Drink Station" url=""/>
+      <hotspot description="Always connected, never tangled in cords. Conveniently placed charging ports across the room make it easy to power up all your devices at once. Keep exploring to see the other thoughtful touches waiting for you." id="Point05" pan="-176.06" skinid="ht_info" target="" tilt="-7.83" title="Ample charging ports" url=""/>
+      <hotspot description="" id="Point07" pan="-59.77" skinid="ht_info" target="" tilt="5.08" title="Entertainment Center" url=""/>
+      <hotspot description="Convenience built right in. Whether you're storing takeaway leftovers, keeping morning milk fresh, or chilling celebratory drinks, this sleek mini fridge has you completely sorted. Keep exploring to see what else awaits you." id="Point08" pan="40.6" skinid="ht_info" target="" tilt="-20.75" title="Mini-Fridge" url=""/>
+    </hotspots>
+    <media/>
+    <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
+  </panorama>
+  <panorama hideabout="1" id="node3">
+    <input height="3789" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node3/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="3789">
+      <level height="3789" predecode="0" preload="0" width="3789"/>
+      <level height="1894" predecode="0" preload="0" width="1894"/>
+      <level height="947" predecode="1" preload="1" width="947"/>
+      <preview color="0x808080" strip="1"/>
+    </input>
+    <userdata altitude="-17.40" author="" capturedatetime="2026-11-26T12:49:23" comment="" copyright="" customnodeid="" datetime="" description="" heading="0" hideinlist="0" info="" latitude="-3.89850000" longitude="39.79244444" nodeid="node3" source="" tags="room" title="Balcony"/>
+    <view fovmode="2" pannorth="0">
+      <start fov="122.47" pan="-50" projection="4" tilt="-22.04"/>
+      <flyin fov="170" pan="0" projection="9" tilt="-90"/>
+      <min fov="1" pan="0" tilt="-82"/>
+      <max fov="120" fovfisheye="360" fovstereographic="270" pan="360" scaletofit="0" tilt="90"/>
+    </view>
+    <hotspots>
+      <hotspot description="" distance="3.08074" id="Point01" pan="168.75" skinid="ht_node" target="" tilt="-4.11" title="Living Space" url="{node2}"/>
+    </hotspots>
+    <media/>
+    <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
+  </panorama>
+  <panorama hideabout="1" id="node5">
+    <input height="3789" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node5/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="3789">
+      <level height="3789" predecode="0" preload="0" width="3789"/>
+      <level height="1894" predecode="0" preload="0" width="1894"/>
+      <level height="947" predecode="1" preload="1" width="947"/>
+      <preview color="0x808080" strip="1"/>
+    </input>
+    <userdata altitude="-9.60" author="" capturedatetime="2026-11-26T12:45:25" comment="" copyright="" customnodeid="" datetime="" description="" heading="0" hideinlist="0" info="" latitude="-3.89858333" longitude="39.79236111" nodeid="node5" source="" tags="room" title="Bathroom"/>
+    <view fovmode="2" pannorth="0">
+      <start fov="100" pan="-54.65" projection="4" tilt="-14.69"/>
+      <flyin fov="170" pan="0" projection="9" tilt="-90"/>
+      <min fov="1" pan="0" tilt="-82"/>
+      <max fov="120" fovfisheye="360" fovstereographic="270" pan="360" scaletofit="0" tilt="90"/>
+    </view>
+    <hotspots>
+      <hotspot description="" id="Point01" pan="-4.7" skinid="ht_node" target="" tilt="8.47" title="Entry" url="{node1}"/>
+    </hotspots>
+    <media/>
+    <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
+  </panorama>
+  <masternode>
+    <userdata author="" comment="" copyright="" description="Hotel &amp; Resort" tags="" title="Sun n Sands" uuid="{6dbf1cd3-4e61-4111-a1c0-5749fdf63a40}"/>
+    <transition blendcolor="0x000000" blendtime="1" delay="none" enabled="1" softedge="0" type="crossdissolve" zoomafterinfov="140" zoomafteroutfov="40" zoomfov="40" zoomin="0" zoomout="0" zoomoutpause="1" zoomspeed="2"/>
+    <control contextfullscreen="1" contextprojections="0" contextvr="1" dblclickfullscreen="0" hideabout="1" invertcontrol="1" invertwheel="0" lockedkeyboard="0" lockedkeyboardzoom="0" lockedmouse="0" lockedwheel="0" rubberband="0" sensitivity="8" simulatemass="1" speedwheel="1" zoomcentercursor="1">
+      <menulink text="Sun n' Sands" url="https://sunnsand.co.ke/"/>
+    </control>
+    <animationsequences>
+      <sequence title="Animation01"/>
+    </animationsequences>
+    <hotspots smoothmovement="0">
+      <label background="1" backgroundalpha="1" backgroundcolor="0xffffff" border="1" borderalpha="1" bordercolor="0x000000" borderradius="1" enabled="1" height="20" textalpha="1" textcolor="0x000000" width="180" wordwrap="1"/>
+      <polystyle backgroundalpha="0.25098" backgroundcolor="0x0000ff" borderalpha="1" bordercolor="0x0000ff" handcursor="1" mode="0"/>
+    </hotspots>
+  </masternode>
+</tour>
